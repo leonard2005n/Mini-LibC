@@ -178,23 +178,36 @@ char *strrstr(const char *haystack, const char *needle)
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
+	
+	strncpy(destination, source, num);
+
 	return destination;
 }
 
 void *memmove(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memmove(). */
+	strncpy(destination, source, num);
+
 	return destination;
 }
 
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
 	/* TODO: Implement memcmp(). */
-	return -1;
+	int res = strncmp(ptr1, ptr2, num);
+
+	return res;
 }
 
 void *memset(void *source, int value, size_t num)
 {
 	/* TODO: Implement memset(). */
+	char *vect = source;
+
+	for (int i = 0; i < num; i++) {
+		vect[i] = value;
+	}
+
 	return source;
 }
