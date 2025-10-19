@@ -6,12 +6,7 @@
 
 int nanosleep (const struct timespec *a, const struct timespec *b)
 {
-	long res = syscall(23, a, b);
-
-	if (res < 0) {
-		errno =  -res;
-		return -1;
-	}
+	long res = syscall(35, a, b);
 
 	return 0;
 }
