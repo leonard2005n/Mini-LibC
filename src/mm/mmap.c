@@ -7,17 +7,41 @@
 void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset)
 {
 	/* TODO: Implement mmap(). */
-	return MAP_FAILED;
+
+	long res = syscall(9, addr, length, prot, flags, fd, offset);
+
+	if (res < 0) {
+		errno = -res;
+		return MAP_FAILED;
+	}
+
+	return (void *)res;
 }
 
 void *mremap(void *old_address, size_t old_size, size_t new_size, int flags)
 {
 	/* TODO: Implement mremap(). */
-	return MAP_FAILED;
+
+	long res = syscall(25, old_address, old_size, new_size, flags);
+	
+	if (res < 0) {
+		errno = -res;
+		return MAP_FAILED;
+	}
+
+	return (void *)res;
 }
 
 int munmap(void *addr, size_t length)
 {
 	/* TODO: Implement munmap(). */
-	return -1;
+
+	long res = syscall(11, addr, length);
+
+	if (res < 0) {
+		errno = -res;
+		return -1;
+	}
+
+	return 0;
 }
