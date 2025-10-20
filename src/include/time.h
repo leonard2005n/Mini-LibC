@@ -7,6 +7,6 @@ struct timespec
 };
 
 
-int nanosleep (const struct timespec *a, const struct timespec *b);
+int nanosleep(const struct timespec *a, const struct timespec *b);
 
 unsigned int sleep(unsigned int sleep);

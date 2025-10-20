@@ -8,7 +8,7 @@ off_t lseek(int fd, off_t offset, int whence)
 {
 	/* TODO: Implement lseek(). */
 	long ret = syscall(8, fd, offset, whence);
-	
+
 	if (ret < 0) {
 		errno = -ret;
 		return -1;

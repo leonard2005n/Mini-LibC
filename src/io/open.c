@@ -20,6 +20,6 @@ int open(const char *filename, int flags, ...)
 		errno = -ret;
 		return -1;
 	}
-	
+
 	return ret;
 }

@@ -23,7 +23,7 @@ void *mremap(void *old_address, size_t old_size, size_t new_size, int flags)
 	/* TODO: Implement mremap(). */
 
 	long res = syscall(25, old_address, old_size, new_size, flags);
-	
+
 	if (res < 0) {
 		errno = -res;
 		return MAP_FAILED;

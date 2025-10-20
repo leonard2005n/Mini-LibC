@@ -5,7 +5,7 @@
 char *strcpy(char *destination, const char *source)
 {
 	/* TODO: Implement strcpy(). */
-	
+
 	int i = 0;
 	while (source[i]) {
 		destination[i] = source[i];
@@ -61,8 +61,6 @@ int strcmp(const char *str1, const char *str2)
 	/* TODO: Implement strcmp(). */
 	int i = 0;
 	while (str1[i] && str2[i]) {
-
-
 		if (str1[i] > str2[i])
 			return 1;
 
@@ -85,7 +83,7 @@ int strcmp(const char *str1, const char *str2)
 int strncmp(const char *str1, const char *str2, size_t len)
 {
 	/* TODO: Implement strncmp(). */
-	for (int i = 0; i < len; i++) {	
+	for (int i = 0; i < len; i++) {
 		if (str1[i] > str2[i])
 			return 1;
 
@@ -128,10 +126,9 @@ char *strrchr(const char *str, int c)
 	char *p = str + len;
 
 	while (len >= 0) {
-		
 		if (p[0] == c)
 			return p;
-		
+
 		len--;
 		p--;
 	}
@@ -145,7 +142,7 @@ char *strstr(const char *haystack, const char *needle)
 	char *p = haystack;
 	int len = strlen(needle);
 
-	
+
 	while (p[0] != 0) {
 		if (strncmp(p, needle, len) == 0)
 			return p;
@@ -178,7 +175,7 @@ char *strrstr(const char *haystack, const char *needle)
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
-	
+
 	strncpy(destination, source, num);
 
 	return destination;
