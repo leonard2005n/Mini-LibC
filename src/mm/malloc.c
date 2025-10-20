@@ -22,7 +22,6 @@ void *malloc(size_t size)
 		return NULL;
 
 	return mem_list_head.prev->start;
-
 }
 
 void *calloc(size_t nmemb, size_t size)
@@ -58,7 +57,6 @@ void free(void *ptr)
 	if (i == 0) {
 		ptr = NULL;
 	}
-
 }
 
 void *realloc(void *ptr, size_t size)

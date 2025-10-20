@@ -8,7 +8,7 @@ int ftruncate(int fd, off_t length)
 {
 	/* TODO: Implement ftruncate(). */
 	long ret = syscall(77, fd, length);
-	
+
 	if (ret < 0) {
 		errno = -ret;
 		return -1;

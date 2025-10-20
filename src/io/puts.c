@@ -3,8 +3,9 @@
 #include <internal/types.h>
 #include <errno.h>
 #include <string.h>
+#include <stdio.h>
 
-int puts (char *str) 
+int puts(const char *str)
 {
 	long res = write(1, str, strlen(str));
 
@@ -14,7 +15,7 @@ int puts (char *str)
 
 	char *a = "\n";
 
-	write(1, a , 1);
+	write(1, a, 1);
 
 	return res;
 }
