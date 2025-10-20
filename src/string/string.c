@@ -18,7 +18,7 @@ char *strcpy(char *destination, const char *source)
 char *strncpy(char *destination, const char *source, size_t len)
 {
 	/* TODO: Implement strncpy(). */
-	for (int i = 0; i < len; i++) {
+	for (int i = 0; i < (int)len; i++) {
 		destination[i] = source[i];
 	}
 
@@ -48,7 +48,7 @@ char *strncat(char *destination, const char *source, size_t len)
 	while (destination[j])
 		j++;
 
-	for (i = 0; i < len; i++) {
+	for (i = 0; i < (int)len; i++) {
 		destination[i + j] = source[i];
 	}
 	destination[i + j] = 0;
@@ -83,7 +83,7 @@ int strcmp(const char *str1, const char *str2)
 int strncmp(const char *str1, const char *str2, size_t len)
 {
 	/* TODO: Implement strncmp(). */
-	for (int i = 0; i < len; i++) {
+	for (int i = 0; i < (int)len; i++) {
 		if (str1[i] > str2[i])
 			return 1;
 
@@ -107,11 +107,11 @@ size_t strlen(const char *str)
 char *strchr(const char *str, int c)
 {
 	/* TODO: Implement strchr(). */
-	char *p = str;
+	const char *p = str;
 
 	while (p[0] != 0) {
 		if (p[0] == c)
-			return p;
+			return (char *)p;
 
 		p++;
 	}
@@ -123,11 +123,11 @@ char *strrchr(const char *str, int c)
 {
 	/* TODO: Implement strrchr(). */
 	int len = strlen(str) - 1;
-	char *p = str + len;
+	const char *p = str + len;
 
 	while (len >= 0) {
 		if (p[0] == c)
-			return p;
+			return (char *)p;
 
 		len--;
 		p--;
@@ -139,13 +139,13 @@ char *strrchr(const char *str, int c)
 char *strstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strstr(). */
-	char *p = haystack;
+	const char *p = haystack;
 	int len = strlen(needle);
 
 
 	while (p[0] != 0) {
 		if (strncmp(p, needle, len) == 0)
-			return p;
+			return (char *)p;
 
 		p++;
 	}
@@ -202,7 +202,7 @@ void *memset(void *source, int value, size_t num)
 	/* TODO: Implement memset(). */
 	char *vect = source;
 
-	for (int i = 0; i < num; i++) {
+	for (int i = 0; i < (int)num; i++) {
 		vect[i] = value;
 	}
 
